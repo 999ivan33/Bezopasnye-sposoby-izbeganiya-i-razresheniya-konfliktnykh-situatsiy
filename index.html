@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пять способов разрешения конфликта - Интерактивный модуль</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 25px 30px;
+            border-bottom: 5px solid #3a56a4;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .module-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        main {
+            display: flex;
+            min-height: 700px;
+        }
+        
+        .theory-section {
+            flex: 1;
+            padding: 30px;
+            background-color: #f9fafc;
+            border-right: 1px solid #eaeaea;
+            max-width: 50%;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+        
+        .test-section {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4b6cb7;
+        }
+        
+        .theory-content {
+            font-size: 16px;
+        }
+        
+        .theory-content h3 {
+            color: #2c3e50;
+            margin: 25px 0 15px;
+            font-size: 20px;
+        }
+        
+        .theory-content p {
+            margin-bottom: 15px;
+        }
+        
+        .theory-content ul, .theory-content ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .theory-content li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight-box {
+            background-color: #e8f4fc;
+            border-left: 4px solid #4b6cb7;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-box {
+            background-color: #fff8e6;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4b6cb7;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .test-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .progress-info {
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #eaeaea;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #4b6cb7;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            background-color: #4b6cb7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background-color: #3a56a4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:disabled {
+            background-color: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-check {
+            background-color: #28a745;
+        }
+        
+        .btn-check:hover {
+            background-color: #218838;
+        }
+        
+        .task-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .task-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eaeaea;
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .task-number {
+            font-weight: 700;
+            color: #4b6cb7;
+            font-size: 18px;
+        }
+        
+        .task-points {
+            background-color: #e8f4fc;
+            color: #2c3e50;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .task-question {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .single-option, .multiple-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .single-option:hover, .multiple-option:hover {
+            border-color: #a0aec0;
+            background-color: #f8f9fa;
+        }
+        
+        .single-option.selected {
+            border-color: #4b6cb7;
+            background-color: #e8f4fc;
+        }
+        
+        .multiple-option.selected {
+            border-color: #4b6cb7;
+            background-color: #e8f4fc;
+        }
+        
+        .option-input {
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .input-answer {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        .input-answer:focus {
+            border-color: #4b6cb7;
+            outline: none;
+        }
+        
+        .ordering-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .ordering-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        
+        .order-number {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #4b6cb7;
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .order-text {
+            flex-grow: 1;
+            font-size: 16px;
+        }
+        
+        .order-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-left: 10px;
+        }
+        
+        .move-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+        
+        .move-btn:hover:not(:disabled) {
+            border-color: #4b6cb7;
+            background-color: #f0f4ff;
+        }
+        
+        .move-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        .true-false-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .true-false-btn {
+            flex: 1;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid #e0e0e0;
+            background-color: white;
+        }
+        
+        .true-btn.selected {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .false-btn.selected {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .result-section {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            background-color: #f9fafc;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .result-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(#4b6cb7 0%, #eaeaea 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        .score-inner {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .score-value {
+            font-size: 42px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .score-max {
+            font-size: 18px;
+            color: #6c757d;
+        }
+        
+        .result-details {
+            margin-top: 30px;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .result-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 18px;
+            color: #2c3e50;
+        }
+        
+        .feedback-message {
+            font-size: 20px;
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .excellent {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .good {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .average {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .explanation-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #4b6cb7;
+            display: none;
+        }
+        
+        .explanation-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .controls-bottom {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        @media (max-width: 992px) {
+            main {
+                flex-direction: column;
+            }
+            
+            .theory-section, .test-section {
+                max-width: 100%;
+            }
+            
+            .theory-section {
+                border-right: none;
+                border-bottom: 1px solid #eaeaea;
+                max-height: 500px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .test-controls, .controls-bottom {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .true-false-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Пять способов разрешения конфликта</h1>
+            <div class="subtitle">Интерактивный обучающий модуль для 9 класса ОБЖ</div>
+            <div class="module-info">
+                <div class="info-item">📚 Обновлено: январь 2026 г.</div>
+                <div class="info-item">⏱ Время прохождения: 15-20 мин</div>
+                <div class="info-item">🎯 Цель: освоить стратегии разрешения конфликтов</div>
+            </div>
+        </header>
+        
+        <main>
+            <section class="theory-section">
+                <h2 class="section-title">📘 Теоретический материал</h2>
+                <div class="theory-content" id="theory-content">
+                    <!-- Теория будет вставлена через JavaScript -->
+                </div>
+            </section>
+            
+            <section class="test-section">
+                <div class="test-controls">
+                    <div>
+                        <div class="progress-info">Прогресс: <span id="current-question">0</span>/<span id="total-questions">0</span></div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-check" id="check-all-btn" disabled>Проверить все ответы</button>
+                </div>
+                
+                <div class="task-container" id="task-container">
+                    <!-- Задания будут вставлены через JavaScript -->
+                </div>
+                
+                <div class="controls-bottom">
+                    <button class="btn" id="show-explanation-btn" style="display: none;">Показать объяснение</button>
+                    <button class="btn" id="restart-btn">Начать заново</button>
+                </div>
+                
+                <div class="result-section" id="result-section">
+                    <h2 class="result-title">Результаты тестирования</h2>
+                    <div class="score-circle" id="score-circle">
+                        <div class="score-inner">
+                            <div class="score-value" id="score-value">0</div>
+                            <div class="score-max">из <span id="max-score">0</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="feedback-message" id="feedback-message"></div>
+                    
+                    <div class="result-details">
+                        <div class="result-row">
+                            <span>Всего вопросов:</span>
+                            <span id="result-total">0</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Правильных ответов:</span>
+                            <span id="result-correct">0</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Неправильных ответов:</span>
+                            <span id="result-incorrect">0</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Набрано баллов:</span>
+                            <span id="result-points">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // ============================================
+        // ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ И СОСТОЯНИЕ
+        // ============================================
+        
+        const state = {
+            tasks: [],
+            userAnswers: {},
+            results: {},
+            currentTaskIndex: 0,
+            isTestCompleted: false,
+            isExplanationsShown: false
+        };
+        
+        // ============================================
+        // БАНК ВОПРОСОВ (20 вопросов)
+        // ============================================
+        
+        const tasksBank = [
+            {
+                id: 1,
+                type: "single",
+                question: "Что такое конфликт по определению из конспекта?",
+                options: [
+                    "Согласие между сторонами по важному вопросу",
+                    "Столкновение противоположно направленных целей, интересов, взглядов или мотивов",
+                    "Процесс достижения компромисса без споров",
+                    "Метод решения проблем в коллективе"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Конфликт — это столкновение противоположно направленных целей, интересов, взглядов или мотивов между двумя или более сторонами."
+            },
+            {
+                id: 2,
+                type: "single",
+                question: "Какой из перечисленных элементов НЕ является необходимым условием возникновения конфликта?",
+                options: [
+                    "Объект конфликта",
+                    "Оппоненты",
+                    "Посредник",
+                    "Инцидент"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "Необходимые условия возникновения конфликта: объект конфликта, оппоненты и инцидент. Посредник может участвовать в разрешении, но не является необходимым условием возникновения."
+            },
+            {
+                id: 3,
+                type: "single",
+                question: "Какой стиль разрешения конфликта предполагает активное отстаивание своих интересов и игнорирование позиции оппонента?",
+                options: [
+                    "Сотрудничество",
+                    "Компромисс",
+                    "Конкуренция",
+                    "Приспособление"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "Конкуренция — это активное отстаивание своих интересов, игнорирование позиции оппонента."
+            },
+            {
+                id: 4,
+                type: "single",
+                question: "В какой ситуации стиль 'конкуренция' наиболее эффективен?",
+                options: [
+                    "Когда нужно сохранить отношения любой ценой",
+                    "В экстренных ситуациях, когда решение нужно быстро",
+                    "Когда есть время и доверие для поиска решения",
+                    "Когда вопрос не принципиален для вас"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Конкуренция эффективна в экстренных ситуациях, когда решение нужно быстро; при защите важных принципов или прав."
+            },
+            {
+                id: 5,
+                type: "single",
+                question: "Какой процент школьных дисциплинарных случаев связан с межличностными конфликтами по данным 2026 года?",
+                options: [
+                    "Более 20%",
+                    "Более 30%",
+                    "Более 40%",
+                    "Более 50%"
+                ],
+                correct: 2,
+                points: 10,
+                explanation: "По данным Минпросвещения РФ, более 40% школьных дисциплинарных случаев связаны с межличностными конфликтами."
+            },
+            {
+                id: 6,
+                type: "single",
+                question: "Какой стиль разрешения конфликта предполагает частичное удовлетворение интересов обеих сторон?",
+                options: [
+                    "Избегание",
+                    "Компромисс",
+                    "Сотрудничество",
+                    "Конкуренция"
+                ],
+                correct: 1,
+                points: 10,
+                explanation: "Компромисс — это частичное удовлетворение интересов обеих сторон — «половинчатое» решение."
+            },
+            {
+                id: 7,
+                type: "multiple",
+                question: "Какие из перечисленных условий являются необходимыми для возникновения конфликта?",
+                options: [
+                    "Объект конфликта",
+                    "Наличие третьей стороны",
+                    "Оппоненты",
+                    "Инцидент",
+                    "Письменное заявление"
+                ],
+                correct: [0, 2, 3],
+                points: 15,
+                explanation: "Необходимые условия возникновения конфликта: объект конфликта, оппоненты и инцидент."
+            },
+            {
+                id: 8,
+                type: "multiple",
+                question: "Какие рекомендации по поведению в цифровой среде дают Роспотребнадзор и Минцифры РФ в 2026 году?",
+                options: [
+                    "Отвечать агрессией на агрессию",
+                    "Использовать функции «паузы»",
+                    "Сохранять скриншоты при серьёзных угрозах",
+                    "Никому не сообщать о конфликтах",
+                    "Сообщать взрослым или модерации платформы"
+                ],
+                correct: [1, 2, 4],
+                points: 15,
+                explanation: "Рекомендации: не отвечать агрессией на агрессию, использовать функции «паузы», сохранять скриншоты и сообщать взрослым или в модерацию платформы при серьёзных угрозах."
+            },
+            {
+                id: 9,
+                type: "multiple",
+                question: "Какие из перечисленных ситуаций являются примерами конфликтов в цифровой среде?",
+                options: [
+                    "Кибербуллинг",
+                    "Троллинг в комментариях",
+                    "Спор в школьной столовой",
+                    "Непонимание из-за отсутствия невербальных сигналов",
+                    "Распространение ложной информации"
+                ],
+                correct: [0, 1, 3, 4],
+                points: 15,
+                explanation: "Конфликты в цифровой среде включают: кибербуллинг, троллинг, непонимание из-за отсутствия невербальных сигналов, распространение ложной информации."
+            },
+            {
+                id: 10,
+                type: "multiple",
+                question: "В каких ситуациях стиль «приспособление» может быть эффективным?",
+                options: [
+                    "Когда вопрос для вас не принципиален",
+                    "Когда вопрос важен для другой стороны",
+                    "В экстренных ситуациях",
+                    "При защите важных принципов",
+                    "Когда нужно быстро достичь соглашения"
+                ],
+                correct: [0, 1],
+                points: 15,
+                explanation: "Приспособление эффективно, когда вопрос для вас не принципиален, но важен для другого."
+            },
+            {
+                id: 11,
+                type: "multiple",
+                question: "Какие характеристики относятся к стилю «сотрудничество»?",
+                options: [
+                    "Поиск решения, удовлетворяющего обе стороны",
+                    "Требует времени и доверия",
+                    "Игнорирование позиции оппонента",
+                    "Эффективно в командной работе",
+                    "«Половинчатое» решение"
+                ],
+                correct: [0, 1, 3],
+                points: 15,
+                explanation: "Сотрудничество — поиск решения, которое удовлетворяет обе стороны полностью. Эффективно при наличии времени, доверия и желания сохранить отношения."
+            },
+            {
+                id: 12,
+                type: "input",
+                question: "Как называется событие, которое запускает конфликтную ситуацию?",
+                correct: ["Инцидент"],
+                points: 10,
+                explanation: "Инцидент — это событие, которое запускает конфликтную ситуацию."
+            },
+            {
+                id: 13,
+                type: "input",
+                question: "Как называется то, из-за чего возникает конфликт (внимание, ресурс, мнение)?",
+                correct: ["Объект конфликта"],
+                points: 10,
+                explanation: "Объект конфликта — это то, из-за чего возникает спор: внимание, ресурс, мнение и т.д."
+            },
+            {
+                id: 14,
+                type: "input",
+                question: "Какой стиль разрешения конфликта предполагает откладывание или уход от конфликта?",
+                correct: ["Избегание", "Уклонение"],
+                points: 10,
+                explanation: "Избегание / Уклонение — это откладывание или уход от конфликта."
+            },
+            {
+                id: 15,
+                type: "input",
+                question: "Кто разработал модель пяти стилей поведения в конфликте?",
+                correct: ["Томас и Килман", "Килман и Томас"],
+                points: 10,
+                explanation: "Модель разработана К. Томасом и Р. Килманом в 1970-х годах."
+            },
+            {
+                id: 16,
+                type: "ordering",
+                question: "Расставьте стили разрешения конфликта в порядке от наиболее активного к наиболее пассивному:",
+                items: [
+                    "Конкуренция (активное отстаивание своих интересов)",
+                    "Сотрудничество (поиск взаимовыгодного решения)",
+                    "Компромисс (частичное удовлетворение интересов)",
+                    "Приспособление (отказ от своих интересов)",
+                    "Избегание (уход от конфликта)"
+                ],
+                correctOrder: [0, 1, 2, 3, 4],
+                points: 20,
+                explanation: "Порядок от наиболее активного к наиболее пассивному: Конкуренция → Сотрудничество → Компромисс → Приспособление → Избегание."
+            },
+            {
+                id: 17,
+                type: "ordering",
+                question: "Расставьте этапы возникновения конфликта в правильной последовательности:",
+                items: [
+                    "Появление объекта конфликта",
+                    "Появление оппонентов с разными интересами",
+                    "Возникновение инцидента",
+                    "Развитие конфликтной ситуации",
+                    "Разрешение или эскалация конфликта"
+                ],
+                correctOrder: [0, 1, 2, 3, 4],
+                points: 20,
+                explanation: "Правильная последовательность: объект → оппоненты → инцидент → развитие → разрешение/эскалация."
+            },
+            {
+                id: 18,
+                type: "ordering",
+                question: "Расставьте действия при кибербуллинге в рекомендованной последовательности:",
+                items: [
+                    "Не отвечать агрессией на агрессию",
+                    "Использовать функцию «паузы»",
+                    "Сохранить скриншоты угроз",
+                    "Сообщить взрослым или модерации",
+                    "Проанализировать ситуацию и выбрать стратегию"
+                ],
+                correctOrder: [0, 1, 2, 4, 3],
+                points: 20,
+                explanation: "Рекомендованная последовательность: не отвечать агрессией → использовать паузу → сохранить доказательства → проанализировать → сообщить."
+            },
+            {
+                id: 19,
+                type: "true_false",
+                question: "Конфликт — это всегда негативное явление, которого нужно избегать.",
+                correct: false,
+                points: 5,
+                explanation: "Неверно. Конфликт — естественная часть общения, а не признак вражды. Умение управлять конфликтами — признак эмоциональной зрелости."
+            },
+            {
+                id: 20,
+                type: "true_false",
+                question: "В модели Томаса-Килмана ни один стиль поведения в конфликте не является «плохим» или «хорошим» сам по себе.",
+                correct: true,
+                points: 5,
+                explanation: "Верно. Эффективность каждого стиля зависит от конкретной ситуации и контекста."
+            }
+        ];
+        
+        // ============================================
+        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // ============================================
+        
+        function escapeHtml(text) {
+            if (typeof text !== 'string') return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function selectRandomTasks(bank, min = 8, max = 10) {
+            // 1. Определяем количество вопросов
+            const count = Math.floor(Math.random() * (max - min + 1)) + min;
+            
+            // 2. Гарантируем хотя бы один вопрос каждого типа
+            const types = ['single', 'multiple', 'input', 'ordering', 'true_false'];
+            const questionsByType = {};
+            
+            types.forEach(type => {
+                questionsByType[type] = bank.filter(task => task.type === type);
+            });
+            
+            // 3. Выбираем по одному вопросу каждого типа
+            const selectedTasks = [];
+            types.forEach(type => {
+                if (questionsByType[type].length > 0) {
+                    const randomIndex = Math.floor(Math.random() * questionsByType[type].length);
+                    selectedTasks.push(questionsByType[type][randomIndex]);
+                    questionsByType[type].splice(randomIndex, 1);
+                }
+            });
+            
+            // 4. Выбираем оставшиеся вопросы
+            const remainingQuestions = bank.filter(task => 
+                !selectedTasks.some(selected => selected.id === task.id)
+            );
+            
+            // Перемешиваем оставшиеся вопросы
+            for (let i = remainingQuestions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [remainingQuestions[i], remainingQuestions[j]] = [remainingQuestions[j], remainingQuestions[i]];
+            }
+            
+            // 5. Добавляем оставшиеся вопросы
+            const needed = count - selectedTasks.length;
+            if (needed > 0 && remainingQuestions.length > 0) {
+                selectedTasks.push(...remainingQuestions.slice(0, Math.min(needed, remainingQuestions.length)));
+            }
+            
+            // 6. Перемешиваем окончательный список
+            for (let i = selectedTasks.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [selectedTasks[i], selectedTasks[j]] = [selectedTasks[j], selectedTasks[i]];
+            }
+            
+            // 7. Добавляем shuffledOrder для ordering заданий
+            selectedTasks.forEach(task => {
+                if (task.type === 'ordering') {
+                    task.shuffledOrder = shuffleOrderingTask(task);
+                }
+            });
+            
+            return selectedTasks;
+        }
+        
+        // ============================================
+        // ФУНКЦИИ ДЛЯ ORDERING ЗАДАНИЙ
+        // ============================================
+        
+        function shuffleOrderingTask(task) {
+            if (!task.items || !Array.isArray(task.items) || task.items.length <= 1) {
+                return task.correctOrder ? [...task.correctOrder] : [0];
+            }
+            
+            const indices = Array.from({length: task.items.length}, (_, i) => i);
+            let shuffled = [...indices];
+            
+            // Алгоритм Фишера-Йетса
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            
+            return shuffled;
+        }
+        
+        function initOrderingHandlers(taskElement, task) {
+            const container = taskElement.querySelector('.ordering-container');
+            if (!container) return;
+
+            setupOrderingEventListeners(container, task.id);
+            updateOrderingUI(container);
+        }
+
+        function setupOrderingEventListeners(container, taskId) {
+            container.addEventListener('click', function(e) {
+                const moveBtn = e.target.closest('.move-btn');
+                if (!moveBtn || moveBtn.disabled) return;
+
+                const item = moveBtn.closest('.ordering-item');
+                const items = Array.from(container.children);
+                const currentIndex = items.indexOf(item);
+                
+                if (currentIndex === -1) return;
+                
+                const direction = moveBtn.classList.contains('up') ? -1 : 1;
+                const newIndex = currentIndex + direction;
+
+                if (newIndex >= 0 && newIndex < items.length) {
+                    moveOrderingItem(container, currentIndex, newIndex, taskId);
+                }
+            });
+        }
+
+        function moveOrderingItem(container, fromIndex, toIndex, taskId) {
+            try {
+                const items = Array.from(container.children);
+                
+                if (fromIndex < 0 || fromIndex >= items.length || 
+                    toIndex < 0 || toIndex >= items.length) {
+                    return;
+                }
+                
+                // Получаем текущий порядок
+                const currentOrder = items.map(item => {
+                    return parseInt(item.dataset.originalIndex);
+                });
+                
+                // Меняем местами элементы
+                const [movedItem] = currentOrder.splice(fromIndex, 1);
+                currentOrder.splice(toIndex, 0, movedItem);
+                
+                // Получаем задание
+                const task = state.tasks.find(t => t.id === taskId);
+                if (!task) return;
+                
+                // Перестраиваем DOM
+                rebuildOrderingDOM(container, task, currentOrder);
+                
+                // Сохраняем ответ
+                saveAnswer(taskId, currentOrder);
+                
+            } catch (error) {
+                console.error('Ошибка при перемещении элемента:', error);
+                updateOrderingUI(container);
+            }
+        }
+
+        function rebuildOrderingDOM(oldContainer, task, newOrder) {
+            const parent = oldContainer.parentNode;
+            const newContainer = document.createElement('div');
+            newContainer.className = 'ordering-container';
+            newContainer.dataset.taskId = task.id;
+            
+            // Создаем элементы в новом порядке
+            newOrder.forEach((itemIndex, position) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'ordering-item';
+                itemDiv.dataset.originalIndex = itemIndex;
+                
+                const itemText = task.items[itemIndex];
+                
+                itemDiv.innerHTML = `
+                    <div class="order-number">${position + 1}</div>
+                    <div class="order-text">${escapeHtml(itemText)}</div>
+                    <div class="order-controls">
+                        <button type="button" class="move-btn up" 
+                                ${position === 0 ? 'disabled' : ''}
+                                title="Поднять выше">
+                            ↑
+                        </button>
+                        <button type="button" class="move-btn down"
+                                ${position === newOrder.length - 1 ? 'disabled' : ''}
+                                title="Опустить ниже">
+                            ↓
+                        </button>
+                    </div>
+                `;
+                
+                newContainer.appendChild(itemDiv);
+            });
+            
+            parent.replaceChild(newContainer, oldContainer);
+            setupOrderingEventListeners(newContainer, task.id);
+            updateOrderingUI(newContainer);
+            
+            return newContainer;
+        }
+
+        function updateOrderingUI(container) {
+            const items = container.querySelectorAll('.ordering-item');
+            
+            items.forEach((item, index) => {
+                const numberEl = item.querySelector('.order-number');
+                if (numberEl) {
+                    numberEl.textContent = index + 1;
+                }
+                
+                const upBtn = item.querySelector('.up');
+                const downBtn = item.querySelector('.down');
+                
+                if (upBtn) upBtn.disabled = index === 0;
+                if (downBtn) downBtn.disabled = index === items.length - 1;
+            });
+        }
+        
+        // ============================================
+        // ОСНОВНЫЕ ФУНКЦИИ
+        // ============================================
+        
+        function initTest() {
+            // Выбираем случайные вопросы
+            state.tasks = selectRandomTasks(tasksBank, 8, 10);
+            state.userAnswers = {};
+            state.results = {};
+            state.isTestCompleted = false;
+            state.isExplanationsShown = false;
+            
+            // Обновляем UI
+            updateProgress();
+            renderTasks();
+            updateCheckButton();
+            
+            // Показываем тест, скрываем результаты
+            document.getElementById('task-container').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+            const explanationBtn = document.getElementById('show-explanation-btn');
+            explanationBtn.style.display = 'none';
+            explanationBtn.textContent = 'Показать объяснение';
+            explanationBtn.classList.remove('active');
+            
+            // Вставляем теорию
+            renderTheory();
+        }
+        
+        function renderTheory() {
+            const theoryContent = document.getElementById('theory-content');
+            
+            const theoryHTML = `
+                <h3>🔍 1. Что такое конфликт?</h3>
+                <p>Конфликт — это столкновение противоположно направленных целей, интересов, взглядов или мотивов между двумя или более сторонами.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>Необходимые условия возникновения конфликта:</strong></p>
+                    <ul>
+                        <li><strong>Объект конфликта</strong> (то, из-за чего возникает спор: внимание, ресурс, мнение и т.д.)</li>
+                        <li><strong>Оппоненты</strong> (стороны, вовлечённые в конфликт)</li>
+                        <li><strong>Инцидент</strong> (событие, которое запускает конфликтную ситуацию)</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <p>💡 <strong>Актуально в 2026 году:</strong> По данным Минпросвещения РФ, более 40% школьных дисциплинарных случаев связаны с межличностными конфликтами, в том числе в цифровой среде (соцсети, мессенджеры, онлайн-игры).</p>
+                </div>
+                
+                <h3>🤝 2. Пять стилей поведения в конфликте (модель К. Томаса и Р. Килмана)</h3>
+                <p>Эта модель, разработанная в 1970-х годах, остаётся одной из самых востребованных в психологии, педагогике и управлении. В 2026 году она активно используется в программах эмоционального интеллекта и цифровой грамотности.</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Стиль</th>
+                            <th>Описание</th>
+                            <th>Когда эффективен</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Конкуренция</strong></td>
+                            <td>Активное отстаивание своих интересов, игнорирование позиции оппонента.</td>
+                            <td>В экстренных ситуациях, когда решение нужно быстро; при защите важных принципов или прав.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Сотрудничество</strong></td>
+                            <td>Поиск решения, которое удовлетворяет обе стороны полностью.</td>
+                            <td>При наличии времени, доверия и желания сохранить отношения (например, в командной работе).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Компромисс</strong></td>
+                            <td>Частичное удовлетворение интересов обеих сторон — «половинчатое» решение.</td>
+                            <td>Когда важно достичь соглашения быстро, но ни одна сторона не готова уступать полностью.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Приспособление</strong></td>
+                            <td>Отказ от своих интересов ради сохранения отношений.</td>
+                            <td>Когда вопрос для вас не принципиален, но важен для другого (например, уступка младшему брату).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Избегание / Уклонение</strong></td>
+                            <td>Откладывание или уход от конфликта.</td>
+                            <td>Чтобы снизить эмоциональное напряжение, собрать информацию или дождаться подходящего момента.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="warning-box">
+                    <p>⚠️ <strong>Важно!</strong> Ни один стиль не является «плохим» или «хорошим» сам по себе. Эффективность зависит от контекста.</p>
+                </div>
+                
+                <h3>🌐 3. Конфликты в цифровой среде (актуально в 2026 г.)</h3>
+                <p>С развитием соцсетей, мессенджеров и онлайн-игр всё больше конфликтов возникает <strong>вне физического пространства</strong>:</p>
+                <ul>
+                    <li>Кибербуллинг, троллинг, провокации в комментариях.</li>
+                    <li>Непонимание из-за отсутствия невербальных сигналов (жестов, интонации).</li>
+                    <li>Распространение ложной информации как форма конфликта.</li>
+                </ul>
+                
+                <div class="highlight-box">
+                    <p><strong>Рекомендации 2026 года от Роспотребнадзора и Минцифры РФ:</strong></p>
+                    <ul>
+                        <li>Не отвечайте агрессией на агрессию в интернете.</li>
+                        <li>Используйте функции «паузы»: закройте чат, подумайте, вернитесь позже.</li>
+                        <li>При серьёзных угрозах — сохраняйте скриншоты и сообщайте взрослым или в модерацию платформы.</li>
+                    </ul>
+                </div>
+            `;
+            
+            theoryContent.innerHTML = theoryHTML;
+        }
+        
+        function renderTasks() {
+            const container = document.getElementById('task-container');
+            container.innerHTML = '';
+            
+            state.tasks.forEach((task, index) => {
+                const taskElement = createTaskElement(task, index + 1);
+                container.appendChild(taskElement);
+                
+                // Инициализация обработчиков для ordering заданий
+                if (task.type === 'ordering') {
+                    initOrderingHandlers(taskElement, task);
+                }
+            });
+            
+            // Восстанавливаем сохраненные ответы
+            restoreAnswers();
+        }
+        
+        function createTaskElement(task, number) {
+            const taskElement = document.createElement('div');
+            taskElement.className = 'task-card';
+            taskElement.dataset.taskId = task.id;
+            
+            let optionsHTML = '';
+            
+            switch(task.type) {
+                case 'single':
+                    optionsHTML = `
+                        <div class="options-container">
+                            ${task.options.map((option, idx) => `
+                                <div class="single-option" data-index="${idx}">
+                                    <div class="option-input">
+                                        <input type="radio" name="task-${task.id}" id="task-${task.id}-opt-${idx}" value="${idx}">
+                                    </div>
+                                    <label class="option-text" for="task-${task.id}-opt-${idx}">${escapeHtml(option)}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    break;
+                    
+                case 'multiple':
+                    optionsHTML = `
+                        <div class="options-container">
+                            ${task.options.map((option, idx) => `
+                                <div class="multiple-option" data-index="${idx}">
+                                    <div class="option-input">
+                                        <input type="checkbox" name="task-${task.id}" id="task-${task.id}-opt-${idx}" value="${idx}">
+                                    </div>
+                                    <label class="option-text" for="task-${task.id}-opt-${idx}">${escapeHtml(option)}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    break;
+                    
+                case 'input':
+                    optionsHTML = `
+                        <input type="text" class="input-answer" id="task-${task.id}-input" placeholder="Введите ваш ответ...">
+                    `;
+                    break;
+                    
+                case 'ordering':
+                    const currentOrder = task.shuffledOrder || [];
+                    optionsHTML = `
+                        <div class="ordering-container" data-task-id="${task.id}">
+                            ${currentOrder.map((itemIndex, position) => {
+                                const itemText = task.items[itemIndex];
+                                return `
+                                    <div class="ordering-item" data-original-index="${itemIndex}">
+                                        <div class="order-number">${position + 1}</div>
+                                        <div class="order-text">${escapeHtml(itemText)}</div>
+                                        <div class="order-controls">
+                                            <button type="button" class="move-btn up" 
+                                                    ${position === 0 ? 'disabled' : ''}
+                                                    title="Поднять выше">
+                                                ↑
+                                            </button>
+                                            <button type="button" class="move-btn down"
+                                                    ${position === currentOrder.length - 1 ? 'disabled' : ''}
+                                                    title="Опустить ниже">
+                                                ↓
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                    break;
+                    
+                case 'true_false':
+                    optionsHTML = `
+                        <div class="true-false-container">
+                            <button type="button" class="true-false-btn true-btn" data-value="true">Верно</button>
+                            <button type="button" class="true-false-btn false-btn" data-value="false">Неверно</button>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            taskElement.innerHTML = `
+                <div class="task-header">
+                    <div class="task-number">Вопрос ${number}</div>
+                    <div class="task-points">${task.points} баллов</div>
+                </div>
+                <div class="task-question">${escapeHtml(task.question)}</div>
+                ${optionsHTML}
+                <div class="explanation-box" id="explanation-${task.id}" style="display: none;">
+                    <div class="explanation-title">Объяснение:</div>
+                    <div id="explanation-content-${task.id}">${escapeHtml(task.explanation)}</div>
+                </div>
+            `;
+            
+            addTaskEventListeners(taskElement, task);
+            return taskElement;
+        }
+        
+        function addTaskEventListeners(taskElement, task) {
+            const taskId = task.id;
+            
+            switch(task.type) {
+                case 'single':
+                    const singleOptions = taskElement.querySelectorAll('.single-option');
+                    singleOptions.forEach(option => {
+                        option.addEventListener('click', function() {
+                            const index = parseInt(this.dataset.index);
+                            singleOptions.forEach(opt => opt.classList.remove('selected'));
+                            this.classList.add('selected');
+                            const radio = this.querySelector('input[type="radio"]');
+                            radio.checked = true;
+                            
+                            saveAnswer(taskId, index);
+                            updateCheckButton();
+                        });
+                    });
+                    break;
+                    
+                case 'multiple':
+                    const multipleOptions = taskElement.querySelectorAll('.multiple-option');
+                    multipleOptions.forEach(option => {
+                        option.addEventListener('click', function() {
+                            this.classList.toggle('selected');
+                            const checkbox = this.querySelector('input[type="checkbox"]');
+                            checkbox.checked = !checkbox.checked;
+                            
+                            const selectedIndices = [];
+                            multipleOptions.forEach((opt, idx) => {
+                                if (opt.classList.contains('selected')) {
+                                    selectedIndices.push(idx);
+                                }
+                            });
+                            
+                            saveAnswer(taskId, selectedIndices);
+                            updateCheckButton();
+                        });
+                    });
+                    break;
+                    
+                case 'input':
+                    const input = taskElement.querySelector('.input-answer');
+                    input.addEventListener('input', function() {
+                        saveAnswer(taskId, this.value.trim());
+                        updateCheckButton();
+                    });
+                    break;
+                    
+                case 'ordering':
+                    // Обработчики уже установлены в initOrderingHandlers
+                    break;
+                    
+                case 'true_false':
+                    const trueBtn = taskElement.querySelector('.true-btn');
+                    const falseBtn = taskElement.querySelector('.false-btn');
+                    
+                    trueBtn.addEventListener('click', function() {
+                        trueBtn.classList.add('selected');
+                        falseBtn.classList.remove('selected');
+                        saveAnswer(taskId, true);
+                        updateCheckButton();
+                    });
+                    
+                    falseBtn.addEventListener('click', function() {
+                        falseBtn.classList.add('selected');
+                        trueBtn.classList.remove('selected');
+                        saveAnswer(taskId, false);
+                        updateCheckButton();
+                    });
+                    break;
+            }
+        }
+        
+        function saveAnswer(taskId, answer) {
+            state.userAnswers[taskId] = answer;
+        }
+        
+        function restoreAnswers() {
+            state.tasks.forEach(task => {
+                const answer = state.userAnswers[task.id];
+                if (answer === undefined) return;
+                
+                const taskElement = document.querySelector(`.task-card[data-task-id="${task.id}"]`);
+                if (!taskElement) return;
+                
+                switch(task.type) {
+                    case 'single':
+                        const singleOption = taskElement.querySelector(`.single-option[data-index="${answer}"]`);
+                        if (singleOption) {
+                            singleOption.classList.add('selected');
+                            const radio = singleOption.querySelector('input[type="radio"]');
+                            if (radio) radio.checked = true;
+                        }
+                        break;
+                        
+                    case 'multiple':
+                        if (Array.isArray(answer)) {
+                            const multipleOptions = taskElement.querySelectorAll('.multiple-option');
+                            multipleOptions.forEach((option, idx) => {
+                                if (answer.includes(idx)) {
+                                    option.classList.add('selected');
+                                    const checkbox = option.querySelector('input[type="checkbox"]');
+                                    if (checkbox) checkbox.checked = true;
+                                }
+                            });
+                        }
+                        break;
+                        
+                    case 'input':
+                        const input = taskElement.querySelector('.input-answer');
+                        if (input && typeof answer === 'string') {
+                            input.value = answer;
+                        }
+                        break;
+                        
+                    case 'ordering':
+                        // Порядок уже установлен при создании элемента
+                        break;
+                        
+                    case 'true_false':
+                        const trueBtn = taskElement.querySelector('.true-btn');
+                        const falseBtn = taskElement.querySelector('.false-btn');
+                        
+                        if (answer === true && trueBtn) {
+                            trueBtn.classList.add('selected');
+                            if (falseBtn) falseBtn.classList.remove('selected');
+                        } else if (answer === false && falseBtn) {
+                            falseBtn.classList.add('selected');
+                            if (trueBtn) trueBtn.classList.remove('selected');
+                        }
+                        break;
+                }
+            });
+        }
+        
+        function updateProgress() {
+            const answeredCount = Object.keys(state.userAnswers).length;
+            const totalCount = state.tasks.length;
+            const progressPercent = totalCount > 0 ? (answeredCount / totalCount) * 100 : 0;
+            
+            document.getElementById('current-question').textContent = answeredCount;
+            document.getElementById('total-questions').textContent = totalCount;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+        }
+        
+        function updateCheckButton() {
+            const answeredCount = Object.keys(state.userAnswers).length;
+            const totalCount = state.tasks.length;
+            const checkButton = document.getElementById('check-all-btn');
+            
+            checkButton.disabled = answeredCount < totalCount;
+            updateProgress();
+        }
+        
+        function checkAllAnswers() {
+            const answeredCount = Object.keys(state.userAnswers).length;
+            const totalCount = state.tasks.length;
+            
+            if (answeredCount < totalCount) {
+                // Подсвечиваем неотвеченные вопросы
+                state.tasks.forEach(task => {
+                    if (state.userAnswers[task.id] === undefined) {
+                        const taskElement = document.querySelector(`.task-card[data-task-id="${task.id}"]`);
+                        if (taskElement) {
+                            taskElement.style.boxShadow = '0 0 0 2px #dc3545';
+                            taskElement.style.transition = 'box-shadow 0.3s';
+                            setTimeout(() => {
+                                taskElement.style.boxShadow = '';
+                            }, 2000);
+                        }
+                    }
+                });
+                
+                alert(`Пожалуйста, ответьте на все вопросы перед проверкой. Осталось: ${totalCount - answeredCount}`);
+                return;
+            }
+            
+            // Проверяем каждый ответ
+            state.tasks.forEach(task => {
+                const userAnswer = state.userAnswers[task.id];
+                let isCorrect = false;
+                
+                switch(task.type) {
+                    case 'single':
+                        isCorrect = userAnswer === task.correct;
+                        break;
+                        
+                    case 'multiple':
+                        if (Array.isArray(userAnswer) && Array.isArray(task.correct)) {
+                            const sortedUser = [...userAnswer].sort((a, b) => a - b);
+                            const sortedCorrect = [...task.correct].sort((a, b) => a - b);
+                            isCorrect = JSON.stringify(sortedUser) === JSON.stringify(sortedCorrect);
+                        }
+                        break;
+                        
+                    case 'input':
+                        if (typeof userAnswer === 'string') {
+                            const normalizedUserAnswer = userAnswer.toLowerCase().trim();
+                            const normalizedCorrectAnswers = task.correct.map(ans => 
+                                ans.toLowerCase().trim()
+                            );
+                            
+                            isCorrect = normalizedCorrectAnswers.includes(normalizedUserAnswer);
+                        }
+                        break;
+                        
+                    case 'ordering':
+                        if (Array.isArray(userAnswer) && Array.isArray(task.correctOrder)) {
+                            isCorrect = JSON.stringify(userAnswer) === JSON.stringify(task.correctOrder);
+                        }
+                        break;
+                        
+                    case 'true_false':
+                        isCorrect = userAnswer === task.correct;
+                        break;
+                }
+                
+                state.results[task.id] = {
+                    isCorrect: isCorrect,
+                    points: isCorrect ? task.points : 0
+                };
+            });
+            
+            showResults();
+        }
+        
+        function showResults() {
+            state.isTestCompleted = true;
+            
+            // Считаем результаты
+            let totalPoints = 0;
+            let maxPoints = 0;
+            let correctCount = 0;
+            
+            state.tasks.forEach(task => {
+                maxPoints += task.points;
+                if (state.results[task.id] && state.results[task.id].isCorrect) {
+                    totalPoints += task.points;
+                    correctCount++;
+                }
+            });
+            
+            const scorePercent = maxPoints > 0 ? (totalPoints / maxPoints) * 100 : 0;
+            
+            // Обновляем UI результатов
+            document.getElementById('score-value').textContent = totalPoints;
+            document.getElementById('max-score').textContent = maxPoints;
+            document.getElementById('result-total').textContent = state.tasks.length;
+            document.getElementById('result-correct').textContent = correctCount;
+            document.getElementById('result-incorrect').textContent = state.tasks.length - correctCount;
+            document.getElementById('result-points').textContent = totalPoints;
+            
+            // Анимируем круг прогресса
+            const scoreCircle = document.getElementById('score-circle');
+            scoreCircle.style.background = `conic-gradient(#4b6cb7 ${scorePercent}%, #eaeaea ${scorePercent}% 100%)`;
+            
+            // Определяем сообщение
+            let feedbackMessage = '';
+            let feedbackClass = '';
+            
+            if (scorePercent >= 90) {
+                feedbackMessage = 'Отличный результат! Вы отлично разбираетесь в стратегиях разрешения конфликтов!';
+                feedbackClass = 'excellent';
+            } else if (scorePercent >= 70) {
+                feedbackMessage = 'Хороший результат! Вы хорошо понимаете основные принципы разрешения конфликтов.';
+                feedbackClass = 'good';
+            } else if (scorePercent >= 50) {
+                feedbackMessage = 'Удовлетворительный результат. Рекомендуем повторить материал.';
+                feedbackClass = 'average';
+            } else {
+                feedbackMessage = 'Рекомендуем внимательно изучить теорию и пройти тест еще раз.';
+                feedbackClass = 'average';
+            }
+            
+            const feedbackElement = document.getElementById('feedback-message');
+            feedbackElement.textContent = feedbackMessage;
+            feedbackElement.className = `feedback-message ${feedbackClass}`;
+            
+            // Показываем результаты, скрываем тест
+            document.getElementById('task-container').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+            document.getElementById('show-explanation-btn').style.display = 'block';
+        }
+        
+        function showExplanations() {
+            if (!state.isExplanationsShown) {
+                state.isExplanationsShown = true;
+                
+                // Показываем объяснения для всех вопросов
+                state.tasks.forEach(task => {
+                    const explanationBox = document.getElementById(`explanation-${task.id}`);
+                    if (explanationBox) {
+                        explanationBox.style.display = 'block';
+                        
+                        // Добавляем информацию о правильности ответа
+                        const result = state.results[task.id];
+                        const explanationContent = document.getElementById(`explanation-content-${task.id}`);
+                        if (result && explanationContent) {
+                            const statusText = result.isCorrect ? 
+                                '<div style="color: #28a745; font-weight: bold; margin-bottom: 10px;">✓ Ваш ответ правильный!</div>' : 
+                                '<div style="color: #dc3545; font-weight: bold; margin-bottom: 10px;">✗ Ваш ответ неправильный.</div>';
+                            
+                            explanationContent.innerHTML = statusText + escapeHtml(task.explanation);
+                        }
+                    }
+                });
+                
+                // Показываем контейнер с заданиями
+                document.getElementById('task-container').style.display = 'block';
+                document.getElementById('result-section').style.display = 'none';
+                
+                const explanationBtn = document.getElementById('show-explanation-btn');
+                explanationBtn.textContent = 'Скрыть объяснения';
+                explanationBtn.classList.add('active');
+            } else {
+                hideExplanations();
+            }
+        }
+        
+        function hideExplanations() {
+            state.isExplanationsShown = false;
+            
+            state.tasks.forEach(task => {
+                const explanationBox = document.getElementById(`explanation-${task.id}`);
+                if (explanationBox) {
+                    explanationBox.style.display = 'none';
+                }
+            });
+            
+            // Показываем результаты
+            document.getElementById('task-container').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+            
+            const explanationBtn = document.getElementById('show-explanation-btn');
+            explanationBtn.textContent = 'Показать объяснение';
+            explanationBtn.classList.remove('active');
+        }
+        
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализируем тест
+            initTest();
+            
+            // Назначаем обработчики кнопок
+            document.getElementById('check-all-btn').addEventListener('click', checkAllAnswers);
+            document.getElementById('show-explanation-btn').addEventListener('click', showExplanations);
+            document.getElementById('restart-btn').addEventListener('click', initTest);
+        });
+    </script>
+</body>
+</html>
